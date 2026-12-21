@@ -1,0 +1,744 @@
+{
+ "_note": "動作ごとの足の正味移動 [m] の実測 (公式 sim + g1_ctrl, amp=0.35 speed=0.85, rt/arm_sdk 再生)。判定は「動作の前後で足の位置がずれたか」= 開始20標本の平均位置と終了20標本の平均位置の距離。ok は 5cm 未満かつ非転倒。1動作ごとに sim を立て直して計測しているので、前の動作の乱れは持ち越さない。",
+ "_measured": "2026-08-12",
+ "_summary": {
+  "total": 122,
+  "ok": 121,
+  "median_cm": 0.26,
+  "fell": 0
+ },
+ "motions": {
+  "after_you_gesture": {
+   "foot_L_m": 0.0097,
+   "foot_R_m": 0.0076,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "air_high_five": {
+   "foot_L_m": 0.0059,
+   "foot_R_m": 0.0041,
+   "drift_m": 0.0028,
+   "ok": true
+  },
+  "air_toast_kanpai": {
+   "foot_L_m": 0.0039,
+   "foot_R_m": 0.0033,
+   "drift_m": 0.0027,
+   "ok": true
+  },
+  "arm_circles_small": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0094,
+   "ok": true
+  },
+  "arms_akimbo": {
+   "foot_L_m": 0.0125,
+   "foot_R_m": 0.0151,
+   "drift_m": 0.0331,
+   "ok": true
+  },
+  "arms_open": {
+   "foot_L_m": 0.0047,
+   "foot_R_m": 0.0043,
+   "drift_m": 0.0017,
+   "ok": true
+  },
+  "at_ease": {
+   "foot_L_m": 0.0045,
+   "foot_R_m": 0.0036,
+   "drift_m": 0.0041,
+   "ok": true
+  },
+  "balance_scale_compare": {
+   "foot_L_m": 0.0034,
+   "foot_R_m": 0.0025,
+   "drift_m": 0.0022,
+   "ok": true
+  },
+  "banzai": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0013,
+   "drift_m": 0.0011,
+   "ok": true
+  },
+  "beckon": {
+   "foot_L_m": 0.0024,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0009,
+   "ok": true
+  },
+  "calm_down_pat": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0023,
+   "ok": true
+  },
+  "calm_press_down": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0252,
+   "drift_m": 0.0089,
+   "ok": true
+  },
+  "check_imaginary_watch": {
+   "foot_L_m": 0.0037,
+   "foot_R_m": 0.0028,
+   "drift_m": 0.0017,
+   "ok": true
+  },
+  "chin_rest_model_pose": {
+   "foot_L_m": 0.001,
+   "foot_R_m": 0.0089,
+   "drift_m": 0.0042,
+   "ok": true
+  },
+  "chin_stroke_ponder": {
+   "foot_L_m": 0.0021,
+   "foot_R_m": 0.0014,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "chop_into_palm": {
+   "foot_L_m": 0.0034,
+   "foot_R_m": 0.0032,
+   "drift_m": 0.0041,
+   "ok": true
+  },
+  "clap": {
+   "foot_L_m": 0.0028,
+   "foot_R_m": 0.0025,
+   "drift_m": 0.0025,
+   "ok": true
+  },
+  "conduct_orchestra": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0014,
+   "ok": true
+  },
+  "correction_hand_flip": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0022,
+   "drift_m": 0.0021,
+   "ok": true
+  },
+  "count_five_open_hand": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0015,
+   "ok": true
+  },
+  "count_one_index": {
+   "foot_L_m": 0.0028,
+   "foot_R_m": 0.0111,
+   "drift_m": 0.0063,
+   "ok": true
+  },
+  "cross_body_shoulder_stretch": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0036,
+   "drift_m": 0.004,
+   "ok": true
+  },
+  "dance_body_wave_arms": {
+   "foot_L_m": 0.0016,
+   "foot_R_m": 0.0018,
+   "drift_m": 0.0017,
+   "ok": true
+  },
+  "double_bicep_flex": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.0005,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "double_thumbs_up": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0022,
+   "drift_m": 0.0006,
+   "ok": true
+  },
+  "double_v_sign_pose": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0021,
+   "drift_m": 0.0041,
+   "ok": true
+  },
+  "draw_arrow_air": {
+   "foot_L_m": 0.0033,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0041,
+   "ok": true
+  },
+  "draw_checkmark_air": {
+   "foot_L_m": 0.0029,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0024,
+   "ok": true
+  },
+  "draw_circle_air": {
+   "foot_L_m": 0.0017,
+   "foot_R_m": 0.0012,
+   "drift_m": 0.0009,
+   "ok": true
+  },
+  "eager_hand_rub": {
+   "foot_L_m": 0.0013,
+   "foot_R_m": 0.0016,
+   "drift_m": 0.0022,
+   "ok": true
+  },
+  "facepalm_disappointed": {
+   "foot_L_m": 0.0018,
+   "foot_R_m": 0.0025,
+   "drift_m": 0.0063,
+   "ok": true
+  },
+  "fidget_hands_nervous": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.0015,
+   "drift_m": 0.0035,
+   "ok": true
+  },
+  "finger_count_deliberate": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0009,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "finger_heart_cheek": {
+   "foot_L_m": 0.0013,
+   "foot_R_m": 0.0015,
+   "drift_m": 0.0,
+   "ok": true
+  },
+  "fist_palm_greeting": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "fist_pump": {
+   "foot_L_m": 0.0374,
+   "foot_R_m": 0.0906,
+   "drift_m": 0.0708,
+   "ok": false
+  },
+  "frame_picture_hands": {
+   "foot_L_m": 0.0051,
+   "foot_R_m": 0.0041,
+   "drift_m": 0.003,
+   "ok": true
+  },
+  "halt": {
+   "foot_L_m": 0.0054,
+   "foot_R_m": 0.0038,
+   "drift_m": 0.003,
+   "ok": true
+  },
+  "hand_on_chest": {
+   "foot_L_m": 0.0044,
+   "foot_R_m": 0.0038,
+   "drift_m": 0.0034,
+   "ok": true
+  },
+  "hand_to_ear_listen": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0021,
+   "ok": true
+  },
+  "hands_together_apology": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.003,
+   "drift_m": 0.002,
+   "ok": true
+  },
+  "handshake_offer": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.0025,
+   "drift_m": 0.0019,
+   "ok": true
+  },
+  "happy_sway": {
+   "foot_L_m": 0.0034,
+   "foot_R_m": 0.0037,
+   "drift_m": 0.0025,
+   "ok": true
+  },
+  "heart_hands_chest": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0022,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "high_five_offer": {
+   "foot_L_m": 0.0031,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.0027,
+   "ok": true
+  },
+  "idle": {
+   "foot_L_m": 0.0038,
+   "foot_R_m": 0.0035,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "imaginary_camera_shutter": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0192,
+   "drift_m": 0.0056,
+   "ok": true
+  },
+  "jazz_hands_sparkle": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "kagami_biraki_mallet": {
+   "foot_L_m": 0.0024,
+   "foot_R_m": 0.0048,
+   "drift_m": 0.0037,
+   "ok": true
+  },
+  "look_around_lost": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0009,
+   "drift_m": 0.0004,
+   "ok": true
+  },
+  "maru_ok_overhead": {
+   "foot_L_m": 0.0024,
+   "foot_R_m": 0.0023,
+   "drift_m": 0.0011,
+   "ok": true
+  },
+  "medal_placement": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0017,
+   "drift_m": 0.0028,
+   "ok": true
+  },
+  "mic_hold_announcement": {
+   "foot_L_m": 0.0034,
+   "foot_R_m": 0.0023,
+   "drift_m": 0.0032,
+   "ok": true
+  },
+  "namaste": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.0011,
+   "drift_m": 0.0014,
+   "ok": true
+  },
+  "neck_side_stretch": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0043,
+   "drift_m": 0.0015,
+   "ok": true
+  },
+  "offer_change_forearm_support": {
+   "foot_L_m": 0.0017,
+   "foot_R_m": 0.0011,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "offer_shopping_bag": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "offer_turn_palm": {
+   "foot_L_m": 0.0029,
+   "foot_R_m": 0.0037,
+   "drift_m": 0.0035,
+   "ok": true
+  },
+  "overhead_clasp_stretch": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0016,
+   "drift_m": 0.0025,
+   "ok": true
+  },
+  "overhead_heart": {
+   "foot_L_m": 0.0012,
+   "foot_R_m": 0.0029,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "overhead_two_hand_wave": {
+   "foot_L_m": 0.0017,
+   "foot_R_m": 0.0017,
+   "drift_m": 0.0013,
+   "ok": true
+  },
+  "pantomime_bag_packing": {
+   "foot_L_m": 0.0018,
+   "foot_R_m": 0.0015,
+   "drift_m": 0.0007,
+   "ok": true
+  },
+  "pantomime_gift_wrapping": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0021,
+   "drift_m": 0.0031,
+   "ok": true
+  },
+  "peek_wave": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "please_wait_palms": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0098,
+   "drift_m": 0.0048,
+   "ok": true
+  },
+  "point_back_over_shoulder": {
+   "foot_L_m": 0.0038,
+   "foot_R_m": 0.0029,
+   "drift_m": 0.0027,
+   "ok": true
+  },
+  "point_down": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0018,
+   "drift_m": 0.0013,
+   "ok": true
+  },
+  "point_forward": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0015,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "point_left": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0024,
+   "ok": true
+  },
+  "point_right": {
+   "foot_L_m": 0.003,
+   "foot_R_m": 0.0023,
+   "drift_m": 0.0008,
+   "ok": true
+  },
+  "point_to_self": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.0006,
+   "ok": true
+  },
+  "point_up": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0009,
+   "drift_m": 0.0013,
+   "ok": true
+  },
+  "present_with_both_hands": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0012,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "proud_chest_thump": {
+   "foot_L_m": 0.0021,
+   "foot_R_m": 0.0021,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "receive_award_both_hands": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0016,
+   "drift_m": 0.0017,
+   "ok": true
+  },
+  "receive_cupped_hands": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.001,
+   "ok": true
+  },
+  "relief_brow_wipe": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0027,
+   "ok": true
+  },
+  "ribbon_cutting": {
+   "foot_L_m": 0.0012,
+   "foot_R_m": 0.0045,
+   "drift_m": 0.0017,
+   "ok": true
+  },
+  "rotate_object_showcase": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0024,
+   "ok": true
+  },
+  "salaam_greeting": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0042,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "salute": {
+   "foot_L_m": 0.0024,
+   "foot_R_m": 0.0017,
+   "drift_m": 0.0014,
+   "ok": true
+  },
+  "scratch_head_embarrassed": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0023,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "scroll_screen_vertical": {
+   "foot_L_m": 0.0024,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.002,
+   "ok": true
+  },
+  "selfie_phone_pose": {
+   "foot_L_m": 0.0011,
+   "foot_R_m": 0.0195,
+   "drift_m": 0.006,
+   "ok": true
+  },
+  "shh_quiet_finger": {
+   "foot_L_m": 0.0032,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "shisa_kanko_point": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0034,
+   "ok": true
+  },
+  "shoulder_roll_backward": {
+   "foot_L_m": 0.003,
+   "foot_R_m": 0.0027,
+   "drift_m": 0.0019,
+   "ok": true
+  },
+  "show_price_tag_palm": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.001,
+   "drift_m": 0.0009,
+   "ok": true
+  },
+  "show_size_large_hands": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0029,
+   "drift_m": 0.0014,
+   "ok": true
+  },
+  "show_size_small_hands": {
+   "foot_L_m": 0.0016,
+   "foot_R_m": 0.0016,
+   "drift_m": 0.0004,
+   "ok": true
+  },
+  "shrug": {
+   "foot_L_m": 0.0029,
+   "foot_R_m": 0.0043,
+   "drift_m": 0.0034,
+   "ok": true
+  },
+  "side_bend_right_arm": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0013,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "size_spread_hands": {
+   "foot_L_m": 0.0018,
+   "foot_R_m": 0.0076,
+   "drift_m": 0.0037,
+   "ok": true
+  },
+  "sort_items_left_right": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0001,
+   "ok": true
+  },
+  "soso_hand_waggle": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0015,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "street_interview_mic": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0145,
+   "drift_m": 0.0052,
+   "ok": true
+  },
+  "summer_fan_greeting": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.0009,
+   "drift_m": 0.0011,
+   "ok": true
+  },
+  "sweep_palm_display": {
+   "foot_L_m": 0.0028,
+   "foot_R_m": 0.0021,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "swipe_card_pantomime": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.0007,
+   "ok": true
+  },
+  "tai_chi_cloud_hands": {
+   "foot_L_m": 0.0021,
+   "foot_R_m": 0.0013,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "tai_chi_palm_press": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0018,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "tap_count_left_fingers": {
+   "foot_L_m": 0.0013,
+   "foot_R_m": 0.0016,
+   "drift_m": 0.0009,
+   "ok": true
+  },
+  "tap_imaginary_screen": {
+   "foot_L_m": 0.0018,
+   "foot_R_m": 0.0023,
+   "drift_m": 0.0031,
+   "ok": true
+  },
+  "tap_register_keys": {
+   "foot_L_m": 0.0016,
+   "foot_R_m": 0.0083,
+   "drift_m": 0.0041,
+   "ok": true
+  },
+  "temple_rub_troubled": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0008,
+   "drift_m": 0.0009,
+   "ok": true
+  },
+  "this_way_left": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "this_way_right": {
+   "foot_L_m": 0.0036,
+   "foot_R_m": 0.0031,
+   "drift_m": 0.0023,
+   "ok": true
+  },
+  "thumbs_up": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.0028,
+   "drift_m": 0.0034,
+   "ok": true
+  },
+  "tip_imaginary_hat": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0012,
+   "drift_m": 0.0021,
+   "ok": true
+  },
+  "toast_kanpai": {
+   "foot_L_m": 0.0022,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0012,
+   "ok": true
+  },
+  "torso_twist_swing": {
+   "foot_L_m": 0.002,
+   "foot_R_m": 0.0017,
+   "drift_m": 0.0014,
+   "ok": true
+  },
+  "trace_rising_graph": {
+   "foot_L_m": 0.0014,
+   "foot_R_m": 0.0018,
+   "drift_m": 0.0004,
+   "ok": true
+  },
+  "traffic_officer_pose": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.0025,
+   "drift_m": 0.0013,
+   "ok": true
+  },
+  "traffic_wave_through": {
+   "foot_L_m": 0.0015,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "triceps_stretch_right": {
+   "foot_L_m": 0.0016,
+   "foot_R_m": 0.0013,
+   "drift_m": 0.0022,
+   "ok": true
+  },
+  "underline_air_emphasis": {
+   "foot_L_m": 0.0027,
+   "foot_R_m": 0.0026,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "victory_v_sign": {
+   "foot_L_m": 0.0023,
+   "foot_R_m": 0.002,
+   "drift_m": 0.0004,
+   "ok": true
+  },
+  "wave": {
+   "foot_L_m": 0.0018,
+   "foot_R_m": 0.0019,
+   "drift_m": 0.0016,
+   "ok": true
+  },
+  "wave_off": {
+   "foot_L_m": 0.0025,
+   "foot_R_m": 0.0029,
+   "drift_m": 0.0024,
+   "ok": true
+  },
+  "welcome_arms": {
+   "foot_L_m": 0.0026,
+   "foot_R_m": 0.0024,
+   "drift_m": 0.0018,
+   "ok": true
+  },
+  "whisper_come_closer": {
+   "foot_L_m": 0.0017,
+   "foot_R_m": 0.0047,
+   "drift_m": 0.0025,
+   "ok": true
+  },
+  "winter_shiver_greeting": {
+   "foot_L_m": 0.0019,
+   "foot_R_m": 0.0029,
+   "drift_m": 0.0014,
+   "ok": true
+  }
+ }
+}

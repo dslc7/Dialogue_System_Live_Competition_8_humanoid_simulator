@@ -1,0 +1,19 @@
+# DSLC8 参賽者環境 (Python 3.10 推奨 / venv)
+#   python3.10 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# unitree_sdk2py は PyPI に無いので公式 repo から入れる (下の git+ 行)。
+mujoco==3.7.0
+numpy==1.26.4
+opencv-python>=4.10
+pyzmq>=26
+PyYAML>=6
+websockets>=12          # 対話 (gpt-realtime WebSocket) 用
+pyaudio>=0.2.13         # 音声対話のマイク/スピーカー (要 portaudio19-dev)
+msgpack>=1.0            # 一人称カメラ購読 (UserModel.camera) 用
+scipy>=1.10             # user model 手動操作 (回転計算) 用
+pillow>=10              # デモ動画の字幕描画用
+python-xlib>=0.33       # ビューア窓のキー捕獲 (内蔵ショートカット衝突の根絶) 用
+cyclonedds==0.10.2      # unitree_sdk2py の DDS 実装
+# 通常 install は crc_amd64.so が wheel に入らず壊れるので -e (ソース) で入れる。
+# 版は最新でよい (2026-08-26 に最新で全テスト PASS を確認)。
+-e git+https://github.com/unitreerobotics/unitree_sdk2_python.git#egg=unitree_sdk2py
+PySide6-Essentials>=6.7  # session_player_gui.py (窓付き再現ツール) の GUI。WSL/Ubuntu は apt で libxcb-cursor0 libxkbcommon-x11-0 も必要

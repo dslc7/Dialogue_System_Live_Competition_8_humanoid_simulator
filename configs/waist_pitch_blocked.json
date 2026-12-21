@@ -1,0 +1,30 @@
+{
+ "_comment": "G1(29dof)実機で成立しない動作。頸関節なし/腰roll-pitch硬件ロック/脚はarm_sdk対象外。自動判定(名前の意味 + 関節可動量) + 手動確認の和集合。src/motion/arm_sdk_gesture.py と src/tour/tour_demo.py が参照する。",
+ "blocked": {
+  "_live_bow": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "bow_45": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "bow_apology": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "bow_deep": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "bow_slight": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "deep_nod": "頭部で意味を作る動作 — G1に頸関節が無い(何も起きない)",
+  "elbow_bump_offer": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "head_tilt_wonder": "頭部で意味を作る動作 — G1に頸関節が無い(何も起きない)",
+  "hesitant_half_reach": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "lean_back_surprised": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "lean_forward_interest": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "march": "脚が主体 — arm_sdkは脚を駆動しない(公式運控が保持)",
+  "nod": "頭部で意味を作る動作 — G1に頸関節が無い(何も起きない)",
+  "shoulders_slump_dejected": "体幹の前後傾 — 腰pitch/rollが硬件ロック",
+  "slow_head_shake_regret": "頭部で意味を作る動作 — G1に頸関節が無い(何も起きない)",
+  "stand_ref": "腕がほぼ動かない(可動量0.00rad) — 見た目に何も起きない",
+  "stand_ref2": "腕がほぼ動かない(可動量0.00rad) — 見た目に何も起きない",
+  "stand_ref3": "腕がほぼ動かない(可動量0.00rad) — 見た目に何も起きない",
+  "step_levels_hand": "脚が主体 — arm_sdkは脚を駆動しない(公式運控が保持)",
+  "cross_arms_x": "生成不良: 前伸外开非交叉 (肩roll方向反, 数据级废弃)",
+  "fist_pump": "足がずれる(実測9.1cm; configs/motion_foot_stability.json)",
+  "cross_body_shoulder_stretch": "足がずれる: 腕を胸前で横切らせ続ける持続姿態にポリシーが誤認歩行。速度0.85〜0.4全滅(0.69〜1.72m,遅いほど悪化)・振幅0.8〜0.5全滅・0.4でも6撮中4NG(22〜26cm)=実測で成立せず",
+  "selfie_phone_pose": "足がずれる(実機実測 12.7cm; 2026-08-24 官方SLAMで計測。胸前保持姿態をポリシーが歩行と誤認)",
+  "imaginary_camera_shutter": "足がずれる(実機実測 13.7cm; 2026-08-24 官方SLAMで計測。胸前保持姿態をポリシーが歩行と誤認)",
+  "dance_body_wave_arms": "足がずれる(実機実測 7.5cm; 2026-08-24 官方SLAMで計測。胸前保持姿態をポリシーが歩行と誤認)"
+ }
+}

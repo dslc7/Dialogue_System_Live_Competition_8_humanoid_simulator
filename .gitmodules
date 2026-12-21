@@ -1,0 +1,9 @@
+[submodule "extern/unitree_rl_mjlab"]
+	path = extern/unitree_rl_mjlab
+	url = https://github.com/unitreerobotics/unitree_rl_mjlab.git
+[submodule "extern/unitree_mujoco"]
+	path = extern/unitree_mujoco
+	url = https://github.com/unitreerobotics/unitree_mujoco.git
+[submodule "extern/kimodo"]
+	path = extern/kimodo
+	url = https://github.com/nv-tlabs/kimodo

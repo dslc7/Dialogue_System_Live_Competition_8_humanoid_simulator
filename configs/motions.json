@@ -1,0 +1,616 @@
+{
+ "_comment": "G1 実機で使える動作の一覧(= data/motions/ の中身と 1:1)。desc=日本語の意味 / prompt=kimodo(テキスト→動作)へ与えた英文。実機で成立しない動作は configs/waist_pitch_blocked.json 側に理由つきで分離してある。新しい動作を足すときは、ここへ 1 件足して scripts/motion/generate_batch.py に渡す。",
+ "count": 122,
+ "motions": [
+  {
+   "name": "after_you_gesture",
+   "desc": "お先にどうぞと促す仕草",
+   "prompt": "A humanoid robot standing in place bends its torso slightly forward and sweeps its right arm from its chest diagonally forward and downward with the palm facing up, politely gesturing for a customer to go ahead, then straightens back up."
+  },
+  {
+   "name": "air_high_five",
+   "desc": "エアハイタッチ",
+   "prompt": "A humanoid robot stands in place with both feet planted and raises its right arm high overhead with an open palm, pushing the palm slightly forward as if giving an enthusiastic air high-five, then lowers the arm."
+  },
+  {
+   "name": "air_toast_kanpai",
+   "desc": "乾杯を掲げる新年の挨拶",
+   "prompt": "A humanoid robot stands in place, raises its right hand as if gripping a glass, lifts it up and forward above shoulder height in a celebratory toast, gives a small nod, and holds the pose briefly."
+  },
+  {
+   "name": "arm_circles_small",
+   "desc": "両腕を横に伸ばし小さく回す",
+   "prompt": "A humanoid robot stands in place, extends both arms straight out to the sides at shoulder height, and traces small forward circles with both hands."
+  },
+  {
+   "name": "arms_akimbo",
+   "desc": "両手を腰に当てる",
+   "prompt": ""
+  },
+  {
+   "name": "arms_open",
+   "desc": "両腕大展開(強化)",
+   "prompt": "A humanoid robot stands in place and spreads both arms wide open to the sides, arms fully extended horizontally far apart from each other like a big welcoming embrace, palms facing forward, holds the wide open pose for two seconds, then lowers the arms."
+  },
+  {
+   "name": "at_ease",
+   "desc": "休めの姿勢(手を前で組む)",
+   "prompt": ""
+  },
+  {
+   "name": "balance_scale_compare",
+   "desc": "両手を天秤のように上下させ比較を示す",
+   "prompt": "A humanoid robot stands still and holds both hands out to its sides with palms facing up like the pans of a scale, then alternately raises one hand while lowering the other twice, tilting its head toward the lower hand as if weighing two options."
+  },
+  {
+   "name": "banzai",
+   "desc": "両手を上へ挙げる(万歳)",
+   "prompt": ""
+  },
+  {
+   "name": "beckon",
+   "desc": "手招きする",
+   "prompt": ""
+  },
+  {
+   "name": "calm_down_pat",
+   "desc": "両手で落ち着かせる",
+   "prompt": "A humanoid robot stands in place with both palms facing downward at chest height and pats the air downward several times in a gentle calming gesture."
+  },
+  {
+   "name": "calm_press_down",
+   "desc": "両手で着席を促す仕草",
+   "prompt": "A humanoid robot stands in place, extends both arms forward at chest height with palms facing down, and gently presses both hands downward twice in a synchronized calming gesture inviting an audience to be seated, then lowers its arms to its sides."
+  },
+  {
+   "name": "check_imaginary_watch",
+   "desc": "腕時計を見る仕草",
+   "prompt": "A humanoid robot stands in place, raises its left forearm to chest height, and bends its head down to look at its left wrist as if checking a watch."
+  },
+  {
+   "name": "chin_rest_model_pose",
+   "desc": "顎に手を添えたモデルポーズ",
+   "prompt": "A humanoid robot standing still places its left hand on its hip, rests its right fist lightly under its chin with the elbow raised, and turns its head slightly to the left in a thoughtful model pose."
+  },
+  {
+   "name": "chin_stroke_ponder",
+   "desc": "あごをさすり考え込む",
+   "prompt": "A humanoid robot stands still and slowly strokes its chin with its right hand while tilting its head slightly upward, deep in thought."
+  },
+  {
+   "name": "chop_into_palm",
+   "desc": "手刀を打ち付けて強調",
+   "prompt": "A humanoid robot stands in place and chops the edge of its right hand down into its open left palm three times, emphasizing each point of an argument."
+  },
+  {
+   "name": "clap",
+   "desc": "拍手する",
+   "prompt": ""
+  },
+  {
+   "name": "conduct_orchestra",
+   "desc": "指揮者のように右腕を振る",
+   "prompt": "A humanoid robot stands in place and rhythmically swings its raised right arm up, down, and diagonally as if conducting an orchestra with a baton, while its left hand stays lifted at chest height."
+  },
+  {
+   "name": "correction_hand_flip",
+   "desc": "言い直して手を返す",
+   "prompt": "A humanoid robot stands in place, waves its right hand briefly from side to side in front of its chest, then flips the palm to face upward, as if correcting itself mid-sentence."
+  },
+  {
+   "name": "count_five_open_hand",
+   "desc": "右手を開いて「5」を示す",
+   "prompt": "A humanoid robot stands in place, raises its right hand next to its head and spreads all five fingers wide with the palm facing forward to show the number five, holds the open hand steady, then lowers it back down."
+  },
+  {
+   "name": "count_one_index",
+   "desc": "右手の人差し指で「1」を示す",
+   "prompt": "A humanoid robot stands in place, raises its right hand to shoulder height with the palm facing forward, extends only the index finger upward to show the number one, holds it briefly, then lowers the arm."
+  },
+  {
+   "name": "cross_body_shoulder_stretch",
+   "desc": "右腕を胸の前で引き寄せる",
+   "prompt": "A humanoid robot stands in place, extends its right arm straight across its chest, and hooks its left forearm over it to pull the right arm closer in a shoulder stretch."
+  },
+  {
+   "name": "dance_body_wave_arms",
+   "desc": "腕から腕へ波を伝えるダンス",
+   "prompt": "A humanoid robot stands in place with both arms extended out to the sides and passes a smooth dance-like wave from its left fingertips through its shoulders to its right fingertips."
+  },
+  {
+   "name": "double_bicep_flex",
+   "desc": "両腕で力こぶポーズ",
+   "prompt": "A humanoid robot stands in place, raises both arms out to the sides and bends the elbows upward, flexing both arms in a confident double-biceps muscle pose."
+  },
+  {
+   "name": "double_thumbs_up",
+   "desc": "両手で親指を立てる",
+   "prompt": ""
+  },
+  {
+   "name": "double_v_sign_pose",
+   "desc": "両手Vサイン(強化)",
+   "prompt": "A humanoid robot stands in place and raises both hands up beside its head showing victory V signs, elbows bent, and holds the double V pose perfectly still for three full seconds, then lowers both hands."
+  },
+  {
+   "name": "draw_arrow_air",
+   "desc": "空中に矢印を描いて方向を説明",
+   "prompt": "A humanoid robot stands still and uses its right index finger to draw a long horizontal line in the air from left to right at chest height, then adds two short diagonal strokes at the end to form an arrowhead pointing right."
+  },
+  {
+   "name": "draw_checkmark_air",
+   "desc": "空中に大きなチェックマークを描く",
+   "prompt": "A humanoid robot stands in place and draws one large checkmark in the air with its right index finger, making a short downward stroke to the right then a long confident upward stroke, finishing with a single firm nod."
+  },
+  {
+   "name": "draw_circle_air",
+   "desc": "右腕で空中に大きな円を描く",
+   "prompt": "A humanoid robot stands in place and extends its right arm forward with the index finger pointing, then draws one large slow clockwise circle in the air in front of its chest, keeping the left arm relaxed at its side."
+  },
+  {
+   "name": "eager_hand_rub",
+   "desc": "揉み手でワクワク",
+   "prompt": "A humanoid robot stands in place, brings both palms together in front of its chest and rubs them back and forth eagerly while leaning its torso slightly forward."
+  },
+  {
+   "name": "facepalm_disappointed",
+   "desc": "額に手を当てて落胆",
+   "prompt": "A humanoid robot stands still, raises its right palm to cover its forehead, and holds the palm against its forehead while lowering its head slightly in disappointment, then lowers the hand."
+  },
+  {
+   "name": "fidget_hands_nervous",
+   "desc": "もじもじと指をいじる",
+   "prompt": "A humanoid robot stands in place, joins both hands in front of its chest, and fidgets its fingers together while glancing down nervously."
+  },
+  {
+   "name": "finger_count_deliberate",
+   "desc": "指折り数えて迷う",
+   "prompt": "A humanoid robot stands still, holds up its open left hand, and taps each finger one by one with its right index finger as if weighing options while thinking."
+  },
+  {
+   "name": "finger_heart_cheek",
+   "desc": "頬の横で指ハート",
+   "prompt": "A humanoid robot standing in place raises its right hand beside its cheek, crosses the thumb and index finger into a small finger heart, and tilts its head toward the hand for a cute photo pose."
+  },
+  {
+   "name": "fist_palm_greeting",
+   "desc": "拱手礼で祝う旧正月の挨拶",
+   "prompt": "A humanoid robot stands in place, wraps its left palm over its right fist in front of its chest, and shakes the joined hands forward and back a few times in a traditional fist-and-palm salute with a slight bow of the head."
+  },
+  {
+   "name": "fist_pump",
+   "desc": "拳を握って引く(よし!)",
+   "prompt": ""
+  },
+  {
+   "name": "frame_picture_hands",
+   "desc": "両手で四角いフレームを作って示す",
+   "prompt": "A humanoid robot stands still and raises both hands in front of its face, forming a rectangular picture frame with thumbs and index fingers, holds the frame steady for a moment, then shifts it slightly to the right while tilting its head as if composing a shot."
+  },
+  {
+   "name": "halt",
+   "desc": "手のひらを前に出して止める",
+   "prompt": ""
+  },
+  {
+   "name": "hand_on_chest",
+   "desc": "胸に手を当てる(承知・敬意)",
+   "prompt": ""
+  },
+  {
+   "name": "hand_to_ear_listen",
+   "desc": "手を耳に当てて傾聴する",
+   "prompt": "A humanoid robot stands in place, cups its right hand behind its right ear, and leans its head and upper torso slightly forward to the right as if listening carefully."
+  },
+  {
+   "name": "hands_together_apology",
+   "desc": "合掌謝罪(強化)",
+   "prompt": "A humanoid robot stands in place and brings both palms together in front of its chest, the two palms pressed flat against each other touching in a prayer position, fingers pointing up, holds the palms firmly together for three seconds, then lowers both hands."
+  },
+  {
+   "name": "handshake_offer",
+   "desc": "握手を差し出す(強化)",
+   "prompt": "A humanoid robot stands in place and extends its right hand forward at waist height with the palm sideways as if offering a handshake, the arm reaching well forward, and holds the hand perfectly still in that offering position for three full seconds, then withdraws the hand."
+  },
+  {
+   "name": "happy_sway",
+   "desc": "楽しく左右に揺れる",
+   "prompt": "A humanoid robot stands in place with both feet planted and sways its torso rhythmically from side to side while its relaxed arms swing gently along, as if happily moving to music."
+  },
+  {
+   "name": "heart_hands_chest",
+   "desc": "胸前ハート(強化)",
+   "prompt": "A humanoid robot stands in place, raises both hands to chest height and joins them together so the fingertips and thumbs of both hands touch each other forming a heart shape, both hands in contact, holds the heart shape for three seconds, then lowers the hands."
+  },
+  {
+   "name": "high_five_offer",
+   "desc": "ハイタッチ(最終版)",
+   "prompt": "A humanoid robot stands in place, quickly raises its right arm up high with the open palm facing forward at head height offering a high five, then keeps the whole arm completely frozen and motionless in that raised position for four full seconds, then lowers the arm."
+  },
+  {
+   "name": "idle",
+   "desc": "立ったまま待機(微動)",
+   "prompt": ""
+  },
+  {
+   "name": "imaginary_camera_shutter",
+   "desc": "カメラを構えてシャッター",
+   "prompt": "A humanoid robot standing still raises both hands in front of its face as if holding a camera, steadies its elbows, and presses an imaginary shutter button twice with its right index finger while leaning slightly forward."
+  },
+  {
+   "name": "jazz_hands_sparkle",
+   "desc": "両手ひらひらキラキラ",
+   "prompt": "A humanoid robot stands in place, lifts both open hands up beside its shoulders with fingers spread wide, and shakes the hands in quick small jazz-hands twinkles."
+  },
+  {
+   "name": "kagami_biraki_mallet",
+   "desc": "鏡開きの木槌を振り下ろす",
+   "prompt": "A humanoid robot stands in place, grips an imaginary wooden mallet with both hands, raises it above its head, and performs one controlled ceremonial strike downward to waist height in front of its body, then returns smoothly to an upright stance."
+  },
+  {
+   "name": "look_around_lost",
+   "desc": "きょろきょろと戸惑う",
+   "prompt": "A humanoid robot stands still with both feet planted and turns only its head slowly to the left and then to the right, holding both hands slightly open at chest height as if lost and confused."
+  },
+  {
+   "name": "maru_ok_overhead",
+   "desc": "頭上で大きなマル",
+   "prompt": "A humanoid robot stands in place and raises both arms overhead, curving them inward so the hands meet above the head to form a big round OK circle sign."
+  },
+  {
+   "name": "medal_placement",
+   "desc": "メダルを授与する動作",
+   "prompt": "A humanoid robot stands in place, lifts both hands forward and up to head height as if holding a medal ribbon spread between them, gently lowers both hands forward and down as if draping the medal over a recipient's neck, then draws its hands back with a small nod."
+  },
+  {
+   "name": "mic_hold_announcement",
+   "desc": "マイクを持ってアナウンス",
+   "prompt": "A humanoid robot standing still raises its right hand close to its mouth as if gripping a microphone, lifts its chin, and gestures outward with its open left hand while making an announcement."
+  },
+  {
+   "name": "namaste",
+   "desc": "胸の前で合掌して礼",
+   "prompt": ""
+  },
+  {
+   "name": "neck_side_stretch",
+   "desc": "首を左右へ倒すストレッチ",
+   "prompt": "A humanoid robot stands still, slowly tilts its head toward its left shoulder, holds the neck stretch briefly, then tilts its head toward its right shoulder, keeping both arms relaxed at its sides."
+  },
+  {
+   "name": "offer_change_forearm_support",
+   "desc": "お釣りを丁寧に渡す仕草",
+   "prompt": "A humanoid robot standing in place extends its right hand forward with the palm open and facing up as if returning change to a customer, while placing its left hand under its right forearm in a polite supporting position, and bows its head slightly."
+  },
+  {
+   "name": "offer_shopping_bag",
+   "desc": "買い物袋を手渡す仕草",
+   "prompt": "A humanoid robot standing in place lifts its right arm and extends it forward at chest height as if handing over a shopping bag by its handles, lightly supporting its right wrist with its left hand and giving a small bow of the head."
+  },
+  {
+   "name": "offer_turn_palm",
+   "desc": "どうぞと発言を促す",
+   "prompt": "A humanoid robot stands in place, extends its right arm forward with the open palm facing up, and dips its head slightly as if politely inviting the other person to speak."
+  },
+  {
+   "name": "overhead_clasp_stretch",
+   "desc": "両手を組み頭上で伸びをする",
+   "prompt": "A humanoid robot stands in place, interlaces its fingers in front of its chest, then turns its palms outward and slowly stretches both arms straight up overhead in a full-body reach, keeping both feet flat on the ground."
+  },
+  {
+   "name": "overhead_heart",
+   "desc": "頭上で両腕のハートを作る",
+   "prompt": "A humanoid robot stands in place and raises both arms in rounded curves above its head, bringing the fingertips of both hands together to form a heart shape over its head, holding it briefly before lowering the arms."
+  },
+  {
+   "name": "overhead_two_hand_wave",
+   "desc": "両手を頭上で大きく振る別れの挨拶",
+   "prompt": "A humanoid robot stands in place and raises both arms high above its head, waving both open hands from side to side in wide synchronized arcs as a big farewell, then lowers both arms."
+  },
+  {
+   "name": "pantomime_bag_packing",
+   "desc": "商品を袋詰めするパントマイム",
+   "prompt": "A humanoid robot standing in place holds an imaginary open bag steady with its left hand at waist height while its right hand picks up an imaginary item and places it down into the bag twice, with its head tilted slightly downward watching the hands."
+  },
+  {
+   "name": "pantomime_gift_wrapping",
+   "desc": "品物を包装するパントマイム",
+   "prompt": "A humanoid robot standing in place moves both hands above an imaginary box at waist height, folding wrapping paper over it from the left side and then the right side and smoothing the top with both palms, as if gift-wrapping an item."
+  },
+  {
+   "name": "peek_wave",
+   "desc": "体を傾けてひょっこり手を振る",
+   "prompt": "A humanoid robot stands in place, leans its torso to the right as if peeking around a corner, raises its right hand beside its head, and gives a few small waves before straightening back up."
+  },
+  {
+   "name": "please_wait_palms",
+   "desc": "少々お待ちくださいの仕草",
+   "prompt": "A humanoid robot standing in place raises both hands to chest height with palms facing downward and gently presses them downward twice in a slow calming motion, politely asking a customer to wait a moment, then lowers both arms."
+  },
+  {
+   "name": "point_back_over_shoulder",
+   "desc": "肩越しに後方を指す",
+   "prompt": ""
+  },
+  {
+   "name": "point_down",
+   "desc": "下を指す",
+   "prompt": ""
+  },
+  {
+   "name": "point_forward",
+   "desc": "前方を指す",
+   "prompt": ""
+  },
+  {
+   "name": "point_left",
+   "desc": "左を指す",
+   "prompt": ""
+  },
+  {
+   "name": "point_right",
+   "desc": "右を指差す(強化)",
+   "prompt": "A humanoid robot stands in place, raises its right arm and extends it straight out to its right side, pointing horizontally to the right with the arm fully extended sideways at shoulder height, holds the pointing pose steadily for two seconds, then lowers the arm back down."
+  },
+  {
+   "name": "point_to_self",
+   "desc": "自分を指す(最終版)",
+   "prompt": "A humanoid robot stands in place, bends its right arm and places its right hand flat on its own chest, touching its chest with the palm, keeps the hand resting on the chest for three seconds, then lowers the hand back down."
+  },
+  {
+   "name": "point_up",
+   "desc": "上を指す",
+   "prompt": ""
+  },
+  {
+   "name": "present_with_both_hands",
+   "desc": "両手で差し出す・提示する",
+   "prompt": ""
+  },
+  {
+   "name": "proud_chest_thump",
+   "desc": "胸を叩いて誇らしげ",
+   "prompt": "A humanoid robot stands in place, pats its own chest twice with its right fist, then raises its chin and gives a single proud nod."
+  },
+  {
+   "name": "receive_award_both_hands",
+   "desc": "両手で賞状を受け取る",
+   "prompt": "A humanoid robot stands in place, extends both arms forward with palms facing up as if respectfully receiving a certificate, draws both hands back toward its chest while bowing its head slightly, then raises its head and lowers its hands."
+  },
+  {
+   "name": "receive_cupped_hands",
+   "desc": "両手でお支払いを受け取る",
+   "prompt": "A humanoid robot standing in place extends both arms forward with cupped palms facing upward side by side, then draws the cupped hands back toward its chest as if respectfully receiving a payment, lowering its head in a slight bow."
+  },
+  {
+   "name": "relief_brow_wipe",
+   "desc": "額を拭う安堵の仕草",
+   "prompt": "A humanoid robot stands in place, wipes its brow with the back of its right hand in an exaggerated sweep of relief, then drops both shoulders and relaxes its arms."
+  },
+  {
+   "name": "ribbon_cutting",
+   "desc": "テープカットのパントマイム",
+   "prompt": "A humanoid robot stands in place, raises both hands to chest height in front of its body, steadies an imaginary ribbon with its left hand while its right hand opens and closes as if operating large ceremonial scissors to snip the ribbon, then lowers both hands."
+  },
+  {
+   "name": "rotate_object_showcase",
+   "desc": "両手で見えない商品を回して全面を見せる",
+   "prompt": "A humanoid robot stands in place holding an imaginary ball-sized object between both hands in front of its chest, and slowly rotates the invisible object with alternating hand-over-hand motions as if showing every side of a product to a customer."
+  },
+  {
+   "name": "salaam_greeting",
+   "desc": "胸から額へ手を運ぶ優雅な挨拶",
+   "prompt": "A humanoid robot stands in place and performs a graceful greeting with its right hand, touching first its chest and then its forehead before sweeping the hand outward and slightly downward with a small head nod."
+  },
+  {
+   "name": "salute",
+   "desc": "敬礼する",
+   "prompt": ""
+  },
+  {
+   "name": "scratch_head_embarrassed",
+   "desc": "照れて頭をかく",
+   "prompt": "A humanoid robot stands in place, raises its right hand to scratch the back of its head, and tilts its head down slightly in embarrassment."
+  },
+  {
+   "name": "scroll_screen_vertical",
+   "desc": "手のひらで画面を上下にスクロール",
+   "prompt": "A humanoid robot stands in place and swipes its right hand, fingers extended, downward through the air twice in front of its chest as if scrolling an imaginary vertical screen, then flicks the hand upward once to scroll back to the top."
+  },
+  {
+   "name": "selfie_phone_pose",
+   "desc": "自撮りのポーズ",
+   "prompt": "A humanoid robot standing in place extends its right arm up and forward as if holding a phone for a selfie, tilts its head toward the imaginary camera, and raises its left hand in a small V-sign."
+  },
+  {
+   "name": "shh_quiet_finger",
+   "desc": "指を唇に当てて静かに",
+   "prompt": "A humanoid robot stands in place, raises its right index finger vertically to its lips while gently pressing its left palm downward through the air in a quiet shushing gesture, keeping both feet planted."
+  },
+  {
+   "name": "shisa_kanko_point",
+   "desc": "指差呼称で前方を確認",
+   "prompt": "A humanoid robot stands in place, raises its right hand beside its ear, then sharply thrusts the right arm forward to point straight ahead at eye level with its index finger while turning its head to sight along the arm, holds the point briefly, and retracts the arm."
+  },
+  {
+   "name": "shoulder_roll_backward",
+   "desc": "両肩を後ろへ大きく回す",
+   "prompt": "A humanoid robot stands in place with arms relaxed at its sides and slowly rolls both shoulders backward in three large circles."
+  },
+  {
+   "name": "show_price_tag_palm",
+   "desc": "手のひらの値札を指し示す",
+   "prompt": "A humanoid robot standing in place holds its left hand flat in front of its chest with the palm facing up as if holding a price tag, and taps the left palm twice with its right index finger while tilting its head down to look at it."
+  },
+  {
+   "name": "show_size_large_hands",
+   "desc": "大きさ・大(強化)",
+   "prompt": "A humanoid robot stands in place, raises both hands to chest height and moves them far apart horizontally, hands separated more than one meter apart to show something very large, holds the wide separation for two seconds, then lowers the hands."
+  },
+  {
+   "name": "show_size_small_hands",
+   "desc": "両手で小さいサイズを示す",
+   "prompt": "A humanoid robot standing in place raises both hands to chest height with palms facing each other and brings them close together about ten centimeters apart, holding them there briefly to indicate a small size, then lowers both arms."
+  },
+  {
+   "name": "shrug",
+   "desc": "肩をすくめる(さあ…)",
+   "prompt": ""
+  },
+  {
+   "name": "side_bend_right_arm",
+   "desc": "右腕を上げて左へ側屈する",
+   "prompt": "A humanoid robot stands in place, raises its right arm straight overhead, and slowly bends its torso to the left in a side stretch before returning upright."
+  },
+  {
+   "name": "size_spread_hands",
+   "desc": "幅を示す(強化)",
+   "prompt": "A humanoid robot stands in place, holds both palms facing each other at chest height and spreads them far apart horizontally to show a large width, hands ending very far apart, holds for two seconds, then lowers the hands."
+  },
+  {
+   "name": "sort_items_left_right",
+   "desc": "両手で左右のグループに分類して見せる",
+   "prompt": "A humanoid robot stands still and demonstrates sorting by moving its left hand with palm open to place an imaginary item out to its left side, then its right hand to place another item out to its right side, repeating once while glancing at each side in turn."
+  },
+  {
+   "name": "soso_hand_waggle",
+   "desc": "まあまあと手を揺らす",
+   "prompt": "A humanoid robot stands in place, holds its right hand flat in front of its chest with the palm facing down, and rocks it side to side while tilting its head, as if saying so-so."
+  },
+  {
+   "name": "street_interview_mic",
+   "desc": "インタビューのマイク差し出し",
+   "prompt": "A humanoid robot standing in place holds an imaginary microphone in its right hand near its mouth, then extends the right arm forward at chest height to offer the microphone to an interviewee before pulling it back."
+  },
+  {
+   "name": "summer_fan_greeting",
+   "desc": "手であおぐ夏の暑さの挨拶",
+   "prompt": "A humanoid robot stands in place, raises its right hand near its face with the palm turned toward itself, fanning the hand up and down quickly as if cooling off on a hot day while tilting its head back slightly."
+  },
+  {
+   "name": "sweep_palm_display",
+   "desc": "手のひらで陳列を左右になぞって紹介",
+   "prompt": "A humanoid robot stands in place and sweeps its right hand, palm open and facing up, slowly from its left side to its right side at chest height as if presenting items on an imaginary display shelf, with its head turning to follow the hand."
+  },
+  {
+   "name": "swipe_card_pantomime",
+   "desc": "カードを通す仕草",
+   "prompt": "A humanoid robot standing in place raises its right hand as if pinching a card, moves it in one smooth vertical swipe downward through an imaginary card reader in front of its chest, then gives a small nod, keeping its left arm at its side."
+  },
+  {
+   "name": "tai_chi_cloud_hands",
+   "desc": "太極拳風に腕を滑らかに流す",
+   "prompt": "A humanoid robot stands in place and slowly sweeps both open hands through smooth alternating horizontal arcs in front of its chest like tai-chi cloud hands, shifting its weight gently from side to side while keeping both feet planted."
+  },
+  {
+   "name": "tai_chi_palm_press",
+   "desc": "太極拳風に両掌を前へ押す",
+   "prompt": "A humanoid robot stands in place, slowly draws both open hands back beside its waist, then smoothly pushes both palms forward at chest height in one continuous tai-chi style press."
+  },
+  {
+   "name": "tap_count_left_fingers",
+   "desc": "左手の指を順にさして数える",
+   "prompt": "A humanoid robot stands still, holds its open left hand in front of its chest with the palm facing up, and taps each left finger in sequence with its right index finger as if counting off a list of items."
+  },
+  {
+   "name": "tap_imaginary_screen",
+   "desc": "見えない画面を指で順番にタップ",
+   "prompt": "A humanoid robot stands still facing forward and taps three different spots on an imaginary touchscreen floating at chest height with its right index finger, moving from upper left to center to lower right with a small deliberate pause after each tap."
+  },
+  {
+   "name": "tap_register_keys",
+   "desc": "レジ打ちの仕草",
+   "prompt": "A humanoid robot standing in place holds both hands in front of its waist and presses them up and down alternately with small quick taps on an imaginary cash register keypad, while its head looks down toward the hands."
+  },
+  {
+   "name": "temple_rub_troubled",
+   "desc": "こめかみを揉んで悩む",
+   "prompt": "A humanoid robot stands still, raises its right hand to its right temple, and rubs it in small circles with its fingertips while lowering its head, looking troubled."
+  },
+  {
+   "name": "this_way_left",
+   "desc": "左へどうぞと手で示す",
+   "prompt": ""
+  },
+  {
+   "name": "this_way_right",
+   "desc": "右へどうぞと手で示す",
+   "prompt": ""
+  },
+  {
+   "name": "thumbs_up",
+   "desc": "親指を立てる(良い)",
+   "prompt": ""
+  },
+  {
+   "name": "tip_imaginary_hat",
+   "desc": "帽子をつまんで持ち上げる挨拶",
+   "prompt": "A humanoid robot stands in place, raises its right hand to its brow, pinches the brim of an imaginary hat, lifts and tips it slightly forward with a small nod of the head, then lowers the arm back to its side."
+  },
+  {
+   "name": "toast_kanpai",
+   "desc": "乾杯のグラスを掲げる",
+   "prompt": "A humanoid robot stands in place, raises its right hand from waist height up to eye level as if holding a glass, lifts the imaginary glass slightly higher in a celebratory toast while giving a small nod, then gently lowers the hand."
+  },
+  {
+   "name": "torso_twist_swing",
+   "desc": "上体を左右にひねる体操",
+   "prompt": "A humanoid robot stands with feet planted and twists its upper torso to the left and then to the right twice, letting both relaxed bent arms swing gently with each twist."
+  },
+  {
+   "name": "trace_rising_graph",
+   "desc": "上昇するグラフの線を指でなぞる",
+   "prompt": "A humanoid robot stands still and traces a rising zigzag graph line in the air with its right index finger, starting low near its waist on the left and climbing in small peaks up to above its right shoulder, leaning slightly forward as the line rises."
+  },
+  {
+   "name": "traffic_officer_pose",
+   "desc": "交通整理の停止ポーズ",
+   "prompt": "A humanoid robot stands in place, raises its right arm straight up overhead with the palm facing forward while extending its left arm horizontally out to the side like a traffic officer stopping cross traffic, holds the pose for two seconds, then lowers both arms."
+  },
+  {
+   "name": "traffic_wave_through",
+   "desc": "車を通す誘導の手振り",
+   "prompt": "A humanoid robot stands in place, extends its left arm out to the left side, and with its right arm repeatedly sweeps in wide horizontal arcs from the front of its chest toward the left, like a traffic guard waving vehicles through, then lowers both arms."
+  },
+  {
+   "name": "triceps_stretch_right",
+   "desc": "頭の後ろで右肘を押し伸ばす",
+   "prompt": "A humanoid robot stands in place, raises its right arm overhead, bends the elbow so the right hand drops behind its head, and gently presses the right elbow with its left hand in a triceps stretch."
+  },
+  {
+   "name": "underline_air_emphasis",
+   "desc": "空中で下線を引いて強調する",
+   "prompt": "A humanoid robot stands in place, raises its right hand with the palm flat and fingers together, and slices two firm horizontal underline strokes through the air from left to right in front of its chest, nodding slightly with each stroke for emphasis."
+  },
+  {
+   "name": "victory_v_sign",
+   "desc": "顔の横でピースサイン",
+   "prompt": "A humanoid robot stands in place and raises its right hand beside its face making a V-sign victory gesture with two fingers, tilting its head slightly toward the hand cheerfully."
+  },
+  {
+   "name": "wave",
+   "desc": "手を振る(挨拶)",
+   "prompt": ""
+  },
+  {
+   "name": "wave_off",
+   "desc": "手を横に振って否定・辞退",
+   "prompt": ""
+  },
+  {
+   "name": "welcome_arms",
+   "desc": "両腕を開いて迎える",
+   "prompt": ""
+  },
+  {
+   "name": "whisper_come_closer",
+   "desc": "口元に手を添えて内緒話",
+   "prompt": "A humanoid robot stands in place, leans its upper body forward, and cups its right hand beside its mouth as if whispering a secret to someone nearby."
+  },
+  {
+   "name": "winter_shiver_greeting",
+   "desc": "手をこすり合わせる冬の挨拶",
+   "prompt": "A humanoid robot stands in place, hunches its shoulders as if cold, brings both hands together in front of its chest, and rubs its palms together briskly before giving a small friendly nod."
+  }
+ ]
+}

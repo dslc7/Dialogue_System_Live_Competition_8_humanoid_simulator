@@ -1,0 +1,196 @@
+<mujoco model="g1_43dof scene">
+  <include file="g1_29dof_with_hand.xml"/>
+
+  <!-- center = room center (pelvis height ~0.8m) -->
+  <statistic center="4.5 0.5 0.8" extent="5.0"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <!-- azimuth=-90: free camera on the open audience side (-y), looking +y into the room
+         (MuJoCo azimuth = direction from lookat TO camera) -->
+    <global azimuth="-90" elevation="-30" offwidth="1024" offheight="1024"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.25 0.20 0.15" rgb2="0.18 0.14 0.10"
+      markrgb="0.70 0.65 0.55" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="8 4" reflectance="0.15"/>
+  </asset>
+
+  <worldbody>
+    <light pos="4.5 0.5 4" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- ─── ライブコンペ8 間取り (実環境図面より, 1マス=0.5m)
+         Robot起動位置: (0, 0)  起動時前方 (+x) = ユーザー方向 = 店の長手方向(東)
+         部屋: x∈[-0.5, 9.5] (長手10m)  y∈[-2.5, 3] (奥行5.5m)
+         実会場に物理壁は無いため、境界4辺は床ラインの視覚マーカーのみ(非衝突)。
+         ※方角語は使わない (CLI の n/e/w/s はロボット相対方向のため)
+    ──────────────────────────────────────────────────────────── -->
+    <geom name="boundary_back" type="box" size="5.05 0.03 0.002"
+          pos="4.5 3 0.002" rgba="0.9 0.85 0.3 0.5" contype="0" conaffinity="0"/>
+    <geom name="boundary_entrance" type="box" size="0.03 2.8 0.002"
+          pos="-0.5 0.25 0.002" rgba="0.9 0.85 0.3 0.5" contype="0" conaffinity="0"/>
+    <geom name="boundary_far" type="box" size="0.03 2.8 0.002"
+          pos="9.5 0.25 0.002" rgba="0.9 0.85 0.3 0.5" contype="0" conaffinity="0"/>
+    <!-- 観客側: y=-2 の waypoint 列と重ならないよう 1タイル(0.5m)外の y=-2.5 に引く -->
+    <geom name="boundary_audience" type="box" size="5.05 0.03 0.002"
+          pos="4.5 -2.5 0.002" rgba="0.9 0.85 0.3 0.5" contype="0" conaffinity="0"/>
+    <!-- 空気壁 (2026-09-27 主催者要望): 黄線は見えない壁。robot は物理的に通れない (user model は _user_solid で同じ矩形を壁扱い) -->
+    <geom name="airwall_back" type="box" size="5.050 0.040 0.6" pos="4.500 3.000 0.6" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    <geom name="airwall_entrance" type="box" size="0.040 2.800 0.6" pos="-0.500 0.250 0.6" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    <geom name="airwall_far" type="box" size="0.040 2.800 0.6" pos="9.500 0.250 0.6" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+    <geom name="airwall_audience" type="box" size="5.050 0.040 0.6" pos="4.500 -2.500 0.6" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+
+    <!-- ─── 商品棚 (長テーブル 1.8×0.9m 高さ0.72m の列, L字) ──
+         前面=棚帯前面 (keep-out 端)。奥行き0.9mの後方0.4mは境界線外 (実会場に壁なし)。 -->
+    <geom name="shelf_back" type="box" size="3.75 0.45 0.36"
+          pos="3.75 2.95 0.36" rgba="0.55 0.38 0.22 1" contype="1" conaffinity="1"/>
+    <geom name="shelf_far" type="box" size="0.45 1.5 0.36"
+          pos="7.95 1.0 0.36" rgba="0.55 0.38 0.22 1" contype="1" conaffinity="1"/>
+
+    <!-- ─── 玄関 (x=-0.5..1.5, y=-2..-0.5, ロボット立入不可の低い段差) ── -->
+    <geom name="genkan" type="box" size="1.0 0.75 0.025"
+          pos="0.5 -1.25 0.025" rgba="0.55 0.55 0.55 1" contype="1" conaffinity="1"/>
+
+    <!-- ─── 丸テーブル (中心 (5,0), 天板半径 0.2m, 高さ 0.6m, 立入禁止半径 0.7m) ── -->
+    <geom name="round_table_pole" type="cylinder" size="0.05 0.285"
+          pos="5.0 0.0 0.285" rgba="0.30 0.28 0.22 1" contype="1" conaffinity="1"/>
+    <geom name="round_table_top" type="cylinder" size="0.20 0.015"
+          pos="5.0 0.0 0.585" rgba="0.40 0.34 0.26 1" contype="1" conaffinity="1"/>
+    <!-- 立入禁止範囲の視覚マーカー (非衝突) -->
+    <geom name="round_table_keepout" type="cylinder" size="0.70 0.002"
+          pos="5.0 0.0 0.002" rgba="1 0.2 0.2 0.25" contype="0" conaffinity="0"/>
+    <!-- 天板 (面 z=0.60) に棚と同じディスプレイ 1 セット。入口方向 (-x) 向き -->
+    <geom name="disp_phone_t0" type="box" size="0.004 0.035 0.075" pos="4.982 -0.09 0.668" quat="0.9763 0 0.2164 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_t0" type="box" size="0.004 0.075 0.105" pos="4.994 0.09 0.695" quat="0.9763 0 0.2164 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+
+    <!-- ─── 商品ディスプレイ: スマホ実機+料金プラン表のセット (0.75mピッチ, 通路へ25°傾け, 非衝突) ── -->
+    <geom name="disp_phone_b0" type="box" size="0.035 0.004 0.075" pos="0.285 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b0" type="box" size="0.075 0.004 0.105" pos="0.465 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b1" type="box" size="0.035 0.004 0.075" pos="1.035 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b1" type="box" size="0.075 0.004 0.105" pos="1.215 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b2" type="box" size="0.035 0.004 0.075" pos="1.785 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b2" type="box" size="0.075 0.004 0.105" pos="1.965 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b3" type="box" size="0.035 0.004 0.075" pos="2.535 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b3" type="box" size="0.075 0.004 0.105" pos="2.715 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b4" type="box" size="0.035 0.004 0.075" pos="3.285 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b4" type="box" size="0.075 0.004 0.105" pos="3.465 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b5" type="box" size="0.035 0.004 0.075" pos="4.035 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b5" type="box" size="0.075 0.004 0.105" pos="4.215 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b6" type="box" size="0.035 0.004 0.075" pos="4.785 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b6" type="box" size="0.075 0.004 0.105" pos="4.965 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b7" type="box" size="0.035 0.004 0.075" pos="5.535 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b7" type="box" size="0.075 0.004 0.105" pos="5.715 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b8" type="box" size="0.035 0.004 0.075" pos="6.285 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b8" type="box" size="0.075 0.004 0.105" pos="6.465 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_b9" type="box" size="0.035 0.004 0.075" pos="7.035 2.772 0.788" quat="0.9763 -0.2164 0 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_b9" type="box" size="0.075 0.004 0.105" pos="7.215 2.784 0.815" quat="0.9763 -0.2164 0 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_f0" type="box" size="0.004 0.035 0.075" pos="7.772 -0.215 0.788" quat="0.9763 0 0.2164 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_f0" type="box" size="0.004 0.075 0.105" pos="7.784 -0.035 0.815" quat="0.9763 0 0.2164 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_f1" type="box" size="0.004 0.035 0.075" pos="7.772 0.535 0.788" quat="0.9763 0 0.2164 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_f1" type="box" size="0.004 0.075 0.105" pos="7.784 0.715 0.815" quat="0.9763 0 0.2164 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_f2" type="box" size="0.004 0.035 0.075" pos="7.772 1.285 0.788" quat="0.9763 0 0.2164 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_f2" type="box" size="0.004 0.075 0.105" pos="7.784 1.465 0.815" quat="0.9763 0 0.2164 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+    <geom name="disp_phone_f3" type="box" size="0.004 0.035 0.075" pos="7.772 2.035 0.788" quat="0.9763 0 0.2164 0" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>
+    <geom name="disp_card_f3" type="box" size="0.004 0.075 0.105" pos="7.784 2.215 0.815" quat="0.9763 0 0.2164 0" rgba="0.92 0.92 0.90 1" contype="0" conaffinity="0"/>
+
+    <!-- ─── カメラ ────────────────────────────────────────────
+         C キーで cycling: 自由 → ego_view → user_eye → counter
+
+         ego_view : robot頭部 (+x前方) から
+         user_eye : ユーザー視点
+         counter  : 開放境界(観客側)から店内を俯瞰
+    ──────────────────────────────────────────────────────────── -->
+    <!-- pos=(4.5, -3.2, 2.2): 観客位置から俯瞰
+         xyaxes: X=(1,0,0)右ベクトル, Y=(0,0.5,0.866)→上向き(店内へ傾く)
+         looking direction = (0, 0.866, -0.5) ≈ +y かつ若干下向き -->
+    <camera name="counter"
+            pos="4.5 -3.2 2.2"
+            xyaxes="1 0 0  0 0.5 0.866"
+            fovy="80"/>
+
+    <!-- ─── その他 ───────────────────────────────────────── -->
+    <!-- robot 初期位置マーカー (赤球) -->
+    <site name="com_marker" pos="0.0 0.0 0.05" size="0.05" rgba="1 0 0 1" type="sphere"/>
+
+
+    <!-- ─── Grid waypoints (図面の 1m ブロック四隅, 35個) ──────────────────────
+         x∈{0..7}  y∈{-2..2} のうち有効な格子点のみ:
+           y= 2: x=0..7   y= 1: x=0..7   y= 0: x=0..7 (x=5 は丸テーブル)
+           y=-1: x=2..7   y=-2: x=2..7   (x=0,1 は玄関)
+         y=-2 列は境界線と重ならない (境界線は y=-2.5 へ引き出し済み)
+    ──────────────────────────────────────────────────────────── -->
+    <!-- y=2 (奥棚前) -->
+    <geom name="grid_0_2"  type="cylinder" pos="0.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_1_2"  type="cylinder" pos="1.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_2_2"  type="cylinder" pos="2.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_3_2"  type="cylinder" pos="3.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_4_2"  type="cylinder" pos="4.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_5_2"  type="cylinder" pos="5.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_6_2"  type="cylinder" pos="6.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_7_2"  type="cylinder" pos="7.0  2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <!-- y=1 -->
+    <geom name="grid_0_1"  type="cylinder" pos="0.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_1_1"  type="cylinder" pos="1.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_2_1"  type="cylinder" pos="2.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_3_1"  type="cylinder" pos="3.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_4_1"  type="cylinder" pos="4.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_5_1"  type="cylinder" pos="5.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_6_1"  type="cylinder" pos="6.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_7_1"  type="cylinder" pos="7.0  1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <!-- y=0 (中央, x=5 は丸テーブル中心のため無し) -->
+    <geom name="grid_0_0"  type="cylinder" pos="0.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_1_0"  type="cylinder" pos="1.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_2_0"  type="cylinder" pos="2.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_3_0"  type="cylinder" pos="3.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_4_0"  type="cylinder" pos="4.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_6_0"  type="cylinder" pos="6.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_7_0"  type="cylinder" pos="7.0  0.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <!-- y=-1 (x=0,1 は玄関) -->
+    <geom name="grid_2_n1" type="cylinder" pos="2.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_3_n1" type="cylinder" pos="3.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_4_n1" type="cylinder" pos="4.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_5_n1" type="cylinder" pos="5.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_6_n1" type="cylinder" pos="6.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_7_n1" type="cylinder" pos="7.0 -1.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <!-- y=-2 (x=0,1 は玄関) -->
+    <geom name="grid_2_n2" type="cylinder" pos="2.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_3_n2" type="cylinder" pos="3.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_4_n2" type="cylinder" pos="4.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_5_n2" type="cylinder" pos="5.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_6_n2" type="cylinder" pos="6.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+    <geom name="grid_7_n2" type="cylinder" pos="7.0 -2.0 0.003" size="0.10 0.003" rgba="0.1 0.6 1 0.6" contype="0" conaffinity="0"/>
+
+    <!-- ─── User (~1.27m tall = G1 height, natural proportions) ─
+         Body origin = waist (world z=0.65). Feet world z≈0, head top ≈1.27m.
+         Neck capsule r=0.035 creates visible gap between torso and head.
+         quat=(0,0,0,1) → local+x points to world -x (toward robot).
+    ──────────────────────────────────────────────────────────── -->
+    <body name="user" mocap="true" pos="1.5 0 0.65" quat="0 0 0 1">
+      <!-- head: r=0.10, center body_z=0.52 → world top=1.27m -->
+      <geom type="sphere" size="0.10" pos="0 0 0.52" rgba="0.8 0.6 0.4 1" contype="0" conaffinity="0"/>
+      <!-- eyes -->
+      <geom type="sphere" size="0.025" pos="0.10  0.04 0.535" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0"/>
+      <geom type="sphere" size="0.025" pos="0.10 -0.04 0.535" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0"/>
+      <!-- neck: torso top → head bottom, thin r=0.035 -->
+      <geom type="capsule" fromto="0 0 0.37 0 0 0.42" size="0.035" rgba="0.8 0.6 0.4 1" contype="0" conaffinity="0"/>
+      <!-- torso: shoulder(body_z=0.37) to waist(body_z=0.02), r=0.095 -->
+      <geom type="capsule" fromto="0 0 0.37 0 0 0.02" size="0.095" rgba="0.4 0.6 0.9 1" contype="0" conaffinity="0"/>
+      <!-- arms: shoulder to hand -->
+      <geom type="capsule" fromto="0  0.13 0.34 0  0.15 -0.13" size="0.055" rgba="0.8 0.6 0.4 1" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 -0.13 0.34 0 -0.15 -0.13" size="0.055" rgba="0.8 0.6 0.4 1" contype="0" conaffinity="0"/>
+      <!-- legs: hip to foot; bottom=0.65-0.59-0.06=0m -->
+      <geom type="capsule" fromto="0  0.075 0.00 0  0.085 -0.59" size="0.06" rgba="0.4 0.6 0.9 1" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 -0.075 0.00 0 -0.085 -0.59" size="0.06" rgba="0.4 0.6 0.9 1" contype="0" conaffinity="0"/>
+      <camera name="user_eye" pos="0.11 0 0.535" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+    </body>
+
+  </worldbody>
+
+  <default>
+    <geom friction="1.0"/>
+  </default>
+</mujoco>

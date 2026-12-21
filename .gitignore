@@ -1,0 +1,258 @@
+.venv
+# Claude Code
+.claude/
+.codex
+
+# 環境
+*.venv/
+scripts/g1_env/
+__pycache__/
+*.pyc
+*.pyo
+
+# 設定（機密情報）
+configs/config.local.yaml
+configs/*.key
+configs/*.secret
+
+# バックアップ
+*.bak
+*.orig
+
+# MuJoCo が生成するログ（公式シム実行時にリポジトリ直下に出る）
+MUJOCO_LOG.TXT
+
+# データ（大容量）
+extern/GRooT-WholeBodyControl/gear_sonic_deploy/reference/
+extern/GRooT-WholeBodyControl/gear_sonic_deploy/policy/
+
+# ビルド成果物
+extern/GRooT-WholeBodyControl/gear_sonic_deploy/build/
+extern/GRooT-WholeBodyControl/gear_sonic_deploy/target/
+
+# Isaac Sim 版 G1 シミュレーション (NVIDIA Isaac Sim 製・リポジトリには含めない)
+extern/isaac_g1_sim/
+
+# ───────────────────────────────────────────────────────────────────────
+# 以下は「競技(DSLC8)には不要」なので GitHub には載せない。
+# 参加者が必要とするのは 公式スタック(unitree_rl_mjlab) + 対話 + user model だけ。
+# ───────────────────────────────────────────────────────────────────────
+
+# 録画・実験成果物 (4.4GB)。成果物であってソースではない
+results/
+
+# Isaac Sim 版一式 (NVIDIA Isaac Sim が必要・競技では使わない)
+extern/isaac_g1_guidance/
+scripts/core/run_sim_isaac.sh
+scripts/tour/render_isaac_rtx.sh
+scripts/tour/render_isaac_tour_mv.sh
+scripts/tour/up_isaac.sh
+src/tour/isaac_rtx_prep.py
+src/tour/guest_bake.py
+
+# 実機運用まわり (競技はシミュレータのみ)
+# ※ .gitignore は **行頭の # しかコメントにならない**。行末に説明を書くと
+#    パターンの一部になって一致しなくなるので、説明は必ず独立行に書くこと。
+# 機体オンボードへ置く常駐スクリプト
+g1_onboard/
+# Mid-360 LiDAR 自己位置推定 (実機の研究用)
+src/lidar_nav/
+# PICO による遠隔操作
+src/vr_teleop/
+scripts/vr/
+# PC マイク → G1 スピーカー中継
+src/audio/
+src/dialogue_system/pc_mic_to_g1.py
+# 無線帯域の実測
+src/nettest/
+# 実機のモータ温度監視・健康監視
+src/move/temp_watch.py
+src/move/g1_health_monitor.py
+# 実店舗で実測した航点・実機設定
+configs/real_waypoints.yaml
+configs/lidar_nav.yaml
+configs/sim_move_profiles.sh
+
+# 作業用・個人的なもの
+backups/
+# OpenAI 消費の個人台帳
+configs/openai_usage_log.jsonl
+
+# ───────────────────────────────────────────────────────────────────────
+# 「競技に必須なものだけ」に絞るための追加除外 (2026-08)
+# ───────────────────────────────────────────────────────────────────────
+
+# 別タスク(案内ロボット)の実機版。g1_onboard に依存する
+src/dialogue_system/g1_annai_pc.py
+src/dialogue_system/baseline_annai.py
+scripts/core/run_tencho.sh
+
+# 実機の運用ツール (温度監視・健康監視・公式モード切替)
+src/move/temp_watch.py
+src/move/g1_health_monitor.py
+src/move/g1_mode_switch.py
+configs/official_mode_name.json
+scripts/core/run_deploy_GR00T_real.sh
+
+# 開発時の一回限りのツール
+src/motion/audit_motions.py
+scripts/motion/make_march.py
+
+# gear-sonic (legacy) 専用のツアー/描画スクリプト
+src/tour/tour_perform.py
+src/tour/live_gesture.py
+src/tour/burn_subs_audio.py
+scripts/tour/run_tour.sh
+scripts/tour/run_tour_coupled.sh
+scripts/tour/up_mujoco.sh
+scripts/tour/render_all.sh
+
+# waypoint 精度の実験スクリプト (開発時の計測用)
+scripts/move/run_move_with_feedback.sh
+scripts/move/run_move_without_feedback.sh
+scripts/move/run_waypoint_accuracy_test.py
+
+# 開発時の調整・計測用テスト台
+# ※ stand_still_bench.py と gesture_check.py は「動作を足したとき足が動かないか」を
+#    参加者自身が検証できるので **残す**
+src/mjlab_ctrl/tests/gesture_compare.py
+src/mjlab_ctrl/tests/loco_bench.py
+src/mjlab_ctrl/tests/motion_survey.py
+src/mjlab_ctrl/tests/real_motion_probe.py
+src/mjlab_ctrl/tests/render_survey.py
+src/mjlab_ctrl/tests/render_waypoint_tour.py
+src/mjlab_ctrl/tests/survey_report.py
+src/mjlab_ctrl/tests/waypoint_tour_demo.py
+
+# user_avatar の旧版・開発用
+src/user_avatar/guest_human_v1.xml
+src/user_avatar/guest_human_v2.xml
+src/user_avatar/guest_track_clean.py
+src/user_avatar/test_user_ctl_video.py
+src/user_avatar/preview_guest_walk.py
+
+# 実時間生成の残骸(同義の正規版が既にある)
+data/motions/_live_*/
+
+# ── 動作データのうち **公開しない** もの ──────────────────────────────
+# ① 実機で成立しない 20 本 (configs/waist_pitch_blocked.json に理由あり)
+#    頸関節が無い / 腰pitch硬件ロック / 脚が主体 / 腕がほぼ動かない
+data/motions/_live_bow/
+data/motions/bow_45/
+data/motions/bow_apology/
+data/motions/bow_deep/
+data/motions/bow_slight/
+data/motions/cross_arms_x/
+data/motions/deep_nod/
+data/motions/elbow_bump_offer/
+data/motions/head_tilt_wonder/
+data/motions/hesitant_half_reach/
+data/motions/lean_back_surprised/
+data/motions/lean_forward_interest/
+data/motions/march/
+data/motions/nod/
+data/motions/shoulders_slump_dejected/
+data/motions/slow_head_shake_regret/
+data/motions/stand_ref/
+data/motions/stand_ref2/
+data/motions/stand_ref3/
+data/motions/step_levels_hand/
+# ② 指の本数を表す族。**G1 29dof には指の関節が無い**ので区別できない。
+#    代表として count_one_index と count_five_open_hand の 2 本だけ残す
+data/motions/count_down_fingers/
+data/motions/count_four_fingers/
+data/motions/count_seven_both_hands/
+data/motions/count_three_fingers/
+data/motions/count_two_fingers/
+data/motions/count_up_fingers/
+data/motions/finger_count_one_two_three/
+
+# 実機向けの移動ツール (固定 IP・板載 SLAM 前提)。sim では mjlab_move を使う
+src/move/g1_official_nav.py
+src/move/g1_waypoint_nav.py
+src/move/g1_manual_walk.py
+
+# 動作生成の旧入力(3 分割)。configs/motions.json に統合したので公開しない
+configs/motions_batch100.json
+configs/motions_premium_fix.json
+configs/motions_premium_fix2.json
+dist/
+
+# ═══ 参賽者最小構成 (2026-08-17 再編) ═══════════════════════════════
+# GitHub の追跡対象は「参賽者に必要な最小セット」だけ。主催者の内部作業物は
+# 全て働き木に残したまま非追跡にする。参照: docs/internal/README_organizer.md
+/extern/GR00T-WholeBodyControl/
+/extern/isaac_g1_sim/
+/extern/isaac_g1_guidance/
+/environments/
+/results/
+/docs/internal/
+/src/tour/*
+!/src/tour/tour_demo.py
+!/src/tour/multiview_render.py
+!/src/tour/gen_tour12.py
+!/src/tour/tencho_diag_log.py
+!/src/tour/live_dialogue.py
+!/src/tour/openai_ledger.py
+/src/dialogue_system/
+/src/move/
+/src/audio/
+/src/lidar_nav/
+/src/nettest/
+/src/vr_teleop/
+/src/motion/*
+!/src/motion/arm_sdk_gesture.py
+!/src/motion/generate_motions.py
+/scripts/motion/*
+!/scripts/motion/generate_motions.sh
+!/scripts/motion/generate_batch.py
+/scripts/move/
+/scripts/tour/*
+!/scripts/tour/run_tour_demo.sh
+/scripts/vr/
+/scripts/core/run_sim_GR00T.sh
+/scripts/core/run_deploy_GR00T.sh
+/scripts/core/run_deploy_GR00T_real.sh
+/scripts/core/run_dialogue.sh
+/scripts/core/run_tencho.sh
+/scripts/core/run_viewer.sh
+/scripts/core/run_sim_onscreen.sh
+/scripts/core/run_sim_isaac.sh
+/src/mjlab_ctrl/make_waypoints.py
+/patches/gr00t/
+/src/user_avatar/assets/neutral_avatar/
+/src/user_avatar/assets/tie_avatar/
+/src/user_avatar/assets/xbot_avatar/
+/src/user_avatar/guest_human_buzzcut.xml
+/src/user_avatar/guest_human_realistic.xml
+/src/user_avatar/guest_human_tie.xml
+/src/user_avatar/guest_human_v1.xml
+/src/user_avatar/guest_human_v2.xml
+/src/user_avatar/user_avatar_mocap.xml
+/src/user_avatar/extract_avatar.py
+/src/user_avatar/make_mocap_avatar.py
+/src/user_avatar/guest_track_clean.py
+/docs/competitor/
+configs/config.local.yaml
+configs/openai_usage_log.jsonl
+configs/real_waypoints.yaml
+configs/lidar_nav.yaml
+configs/official_mode_name.json
+configs/sim_move_profiles.sh
+configs/prompt_tencho.txt
+/.vscode/
+configs/motion_amp.json
+/test/
+# 旧名互換 symlink (主催者ローカルのみ)
+/src/official_ctrl
+/scripts/core/run_sim_official.sh
+/scripts/core/run_ctrl_official.sh
+/scripts/core/build_official.sh
+/scripts/core/lib_official.sh
+/scripts/core/test_official.sh
+/src/tour/tour_official.py
+/scripts/tour/run_tour_official.sh
+
+# 対話の記録 (src/mjlab_ctrl/dialogue_log.py)
+/logs/
+.venv_webrtc/
